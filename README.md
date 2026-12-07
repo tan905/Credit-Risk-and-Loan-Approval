@@ -59,6 +59,7 @@ Credora Finance requires a scalable credit-risk assessment system capable of ing
 ## 🗄️ SQL Database Architecture & Analytics (`sql/credit_risk_platform.sql`)
 
 The project includes a normalized relational database layer (`credora_risk`) designed to store customer demographics, credit bureau records, loan applications, account transactions, and downstream ML risk scores while enforcing strict data integrity.
+--
 <table>
   <tr>
     <td width="50%" align="center">
@@ -103,8 +104,6 @@ The dashboard follows a **Star Schema** data model built on top of the relationa
 
 ###  Dashboard Pages & Visual Breakdown
 
-| Page | Focus Area | Key Visuals & KPIs |
-| :--- | :--- | :--- |
 | **1. Executive Portfolio Overview** | High-level lending health & credit exposure | Total Customers (`5,000`), Total Applications (`7,500`), Approval Rate, Overall Default Rate, Total Disbursed Volume, and Monthly Application Trends |
 | **2. Credit Bureau & Borrower Profiling** | Demographic & creditworthiness distribution | Credit Score Band distribution (`300–900`), Credit Utilization Ratio vs. Default Rate, Income Bracket breakdown, and Employment/KYC status filters |
 | **3. ML Risk Scoring & Segmentation** | Model risk tiers & probability calibration | Customer distribution across **Low Risk (`0–33`)**, **Medium Risk (`34–66`)**, and **High Risk (`67–100`)**, Risk Score histogram, and Champion Model (`Logistic Regression`) performance summary |
@@ -139,3 +138,56 @@ The dashboard follows a **Star Schema** data model built on top of the relationa
       <img width="1366" height="768" alt="Screenshot (118)" src="https://github.com/user-attachments/assets/75a28f2e-73ac-44fd-a20f-ff0c4eb4609a" />
     </td>
   </tr>
+--
+
+## 🗂️ Project Folder Structure
+
+```text
+credit-risk-loan-analytics/
+├── datasets/                      # Raw input CSV datasets
+│   ├── customers.csv
+│   ├── credit_history.csv
+│   ├── loan_applications.csv
+│   └── transactions.csv
+├── sql/
+│   └── credit_risk_platform.sql   # Normalized DDL schema, constraints, indexes, CSV loaders & 10 analytical queries
+├── notebooks/                     # Interactive exploration, prototyping & validation notebooks
+│   ├── 01_eda.ipynb
+│   ├── 02_feature_engineering.ipynb
+│   ├── 03_modeling.ipynb
+│   └── 04_risk_scoring.ipynb
+├── src/                           # Modular production Python pipeline
+│   ├── data_load.py               # CSV ingestion, PK/FK integrity checks & database loading
+│   ├── features.py                # Demographic, bureau, application & customer-level transaction aggregations
+│   ├── train.py                   # Stratified split, 5-fold CV, hyperparameter tuning & model serialization
+│   └── risk_score.py              # Batch probability inference, 0–100 risk scoring & risk tier categorization
+├── models/                        # Trained model artifacts & governance documentation
+│   ├── default_model.pkl          # Serialized champion classification model (Logistic Regression)
+│   └── model_card.md              # Model architecture, benchmark metrics, limitations & usage notes
+├── dashboard/                     # Interactive Business Intelligence & risk monitoring layer
+│   └── credit_risk_dashboard.pbix # Portfolio KPIs, credit bureau profiling & high-risk watchlist
+├── documentation/                 # Project specifications & metadata reference
+│   ├── PRD.docx                   # Product Requirements Document
+│   └── data_dictionary.md         # Table-by-table schema & column definitions
+├── outputs/                       # Generated inference deliverables
+│   └── scored_customers.csv       # Final customer-level risk predictions (3,904 applicants)
+├── requirements.txt               # Python package dependencies
+└── README.md                      # Project overview, setup & execution guide
+```
+## 📊 Results & Key Findings
+
+The **Credora Finance Credit Risk & Loan Default Prediction Platform** was evaluated across data engineering, relational database governance, machine learning modeling, customer-level risk scoring, and business intelligence reporting.
+
+### 1. Data Engineering & Scoring Execution Summary
+
+| Pipeline Stage | Deliverable | Actual Outcome | Status |
+| :--- | :--- | :--- | :---: |
+| **Relational Schema & Integrity** | `sql/credit_risk_platform.sql` | Normalized 5-table schema (`customers` parent + 4 child tables) with `CHECK` constraints, `ON DELETE CASCADE`, B-Tree indexes, and `0` orphan keys | Completed |
+| **Feature Engineering** | `src/features.py` | Leak-free customer-level aggregation of `transactions` joined with `customers`, `credit_history`, and `loan_applications` | Completed |
+| **Application-Level Scoring** | `src/risk_score.py` | `7,500 / 7,500` historical loan applications scored with calibrated default probabilities | Completed |
+| **Customer-Level Risk Output** | `outputs/scored_customers.csv` & SQL table | `3,904` unique loan applicants scored (`0` duplicate IDs) into `Low` (`0–33`), `Medium` (`34–66`), and `High` (`67–100`) risk tiers | Completed |
+| **SQL & BI Analytics** | 10 SQL Queries + `dashboard/credit_risk_dashboard.pbix` | Portfolio default rates, approval trends, credit bureau profiling, and interactive high-risk borrower watchlist | Completed |
+
+### 2. Machine Learning Benchmark Results
+
+Four candidate classifiers (**Logistic Regression**, **Decision Tree**, **Random Forest**, and **XGBoost**) were evaluated using a stratified train/test split and 5-fold cross-validation.
