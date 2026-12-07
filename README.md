@@ -59,6 +59,17 @@ Credora Finance requires a scalable credit-risk assessment system capable of ing
 ## 🗄️ SQL Database Architecture & Analytics (`sql/credit_risk_platform.sql`)
 
 The project includes a normalized relational database layer (`credora_risk`) designed to store customer demographics, credit bureau records, loan applications, account transactions, and downstream ML risk scores while enforcing strict data integrity.
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img width="1366" height="768" alt="Screenshot (123)" src="https://github.com/user-attachments/assets/74081732-b31f-4e34-ac6c-9da05cd92f4d" />
+    </td>
+    <td width="50%" align="center">
+<img width="1366" height="768" alt="Screenshot (120)" src="https://github.com/user-attachments/assets/834ceead-b063-474c-ae53-ea0fcce68f3d" />
+
+  </td>
+  </tr>
+--
 
 ### 1. Entity-Relationship (ER) Schema
 
@@ -76,17 +87,6 @@ The schema uses a single normalized parent-child structure with `customers` as t
   └────────────────────┘  │ ★ loan_default   │  └────────────────────┘
                           └──────────────────┘  ★ = ML Target
 ```
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img width="1366" height="768" alt="Screenshot (123)" src="https://github.com/user-attachments/assets/74081732-b31f-4e34-ac6c-9da05cd92f4d" />
-    </td>
-    <td width="50%" align="center">
-<img width="1366" height="768" alt="Screenshot (120)" src="https://github.com/user-attachments/assets/834ceead-b063-474c-ae53-ea0fcce68f3d" />
-
-  </td>
-  </tr>
---
 
 ## 📊 Business Intelligence & Risk Analytics Dashboard (`dashboard/`)
 
