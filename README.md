@@ -45,10 +45,6 @@ The platform is built on a retail lending dataset covering applications submitte
 
 -- 
 
-## 🔍 Overview
-
-Credora Finance requires a scalable credit-risk assessment system capable of ingesting multi-source customer data, validating relational integrity, engineering behavioral features, and generating calibrated default risk scores (`0–100`).
-
 ### Key Capabilities
 - **Normalized Relational Data Layer:** Enforces primary/foreign keys, `CHECK` constraints, and cascading integrity across customers, credit bureau histories, loan applications, and account transactions.
 - **Automated Feature Engineering:** Aggregates customer-level transaction behavior and joins demographic, bureau, and application signals without data leakage.
@@ -66,10 +62,10 @@ The project includes a normalized relational database layer (`credora_risk`) des
       <img width="1366" height="768" alt="Screenshot (123)" src="https://github.com/user-attachments/assets/74081732-b31f-4e34-ac6c-9da05cd92f4d" />
     </td>
     <td width="50%" align="center">
-<img width="1366" height="768" alt="Screenshot (120)" src="https://github.com/user-attachments/assets/834ceead-b063-474c-ae53-ea0fcce68f3d" />
-
-  </td>
+      <img width="1366" height="768" alt="Screenshot (120)" src="https://github.com/user-attachments/assets/834ceead-b063-474c-ae53-ea0fcce68f3d" />
+    </td>
   </tr>
+</table>
 --
 
 ### 1. Entity-Relationship (ER) Schema
@@ -119,26 +115,27 @@ The dashboard follows a **Star Schema** data model built on top of the relationa
 <table>
   <tr>
     <td width="50%" align="center">
-      <b>Page 1: Filters </b><br/>
+      <b>Page 1: Filters</b><br />
       <img width="1366" height="768" alt="Screenshot (115)" src="https://github.com/user-attachments/assets/e2a9ce30-bfaa-4ef6-b7b0-2e9d1707caec" />
     </td>
     <td width="50%" align="center">
-      <b>Page 2: Executive Summary </b><br/>
-<img width="1366" height="768" alt="Screenshot (116)" src="https://github.com/user-attachments/assets/383bc1a0-5b12-4195-9a4f-e9c07f23ab2f" />
-
-  </td>
+      <b>Page 2: Executive Summary</b><br />
+      <img width="1366" height="768" alt="Screenshot (116)" src="https://github.com/user-attachments/assets/383bc1a0-5b12-4195-9a4f-e9c07f23ab2f" />
+    </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <b>Page 3: Executive Summary </b><br/>
-<img width="1366" height="768" alt="Screenshot (117)" src="https://github.com/user-attachments/assets/af186ae1-0c4b-4ee1-959c-dd0cbb9ce280" />
+      <b>Page 3: Executive Summary</b><br />
+      <img width="1366" height="768" alt="Screenshot (117)" src="https://github.com/user-attachments/assets/af186ae1-0c4b-4ee1-959c-dd0cbb9ce280" />
     </td>
     <td width="50%" align="center">
-      <b>Page 4: ID's under high risk </b><br/>
+      <b>Page 4: ID's under high risk</b><br />
       <img width="1366" height="768" alt="Screenshot (118)" src="https://github.com/user-attachments/assets/75a28f2e-73ac-44fd-a20f-ff0c4eb4609a" />
     </td>
   </tr>
---
+</table>
+
+---
 
 ## 🗂️ Project Folder Structure
 
