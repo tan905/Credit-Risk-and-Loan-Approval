@@ -1,0 +1,5 @@
+driver,default_rate_pct,n
+credit_score<600,NULL,0
+dti>0.5,NULL,0
+prior_default>=1,NULL,0
+utilization>0.8,NULL,0

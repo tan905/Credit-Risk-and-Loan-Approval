@@ -1,0 +1,5 @@
+credit_band,customers,avg_score,avg_utilization,avg_late_30d
+"Good (700-749)",1,701,0.583,0.00
+"Fair (650-699)",1,681,0.155,1.00
+"Poor (580-649)",1,631,0.707,2.00
+"Very Poor (300-579)",3,503,0.593,1.67

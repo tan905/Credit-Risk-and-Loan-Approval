@@ -1,0 +1,6 @@
+employment_type,income_band,customers,avg_credit_score,approval_rate_pct
+Retired,"Entry (<6L)",1,576,0.0
+Salaried,"Entry (<6L)",2,567,0.0
+Self-Employed,"Entry (<6L)",1,681,0.0
+Self-Employed,"Mid (6-15L)",1,701,0.0
+Unemployed,"Entry (<6L)",1,429,0.0

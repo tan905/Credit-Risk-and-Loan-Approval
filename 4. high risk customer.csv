@@ -1,0 +1,4 @@
+customer_id,first_name,last_name,city,credit_score,credit_utilization_ratio,num_late_payments_90d,num_defaults_prior
+CUST100002,Manish,Gupta,Mysuru,429,0.748,2,1
+CUST100003,Sandeep,Mehta,Kochi,503,0.658,2,0
+CUST100004,Kabir,Reddy,Bengaluru,576,0.373,0,0
